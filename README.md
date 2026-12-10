@@ -3,7 +3,8 @@
 # ReRun
 
 Play classic Windows games on a Mac with Apple silicon —
-Resident Evil HD Remaster, the original Resident Evil, GTA, GTA2, and Aion 1.9.
+Resident Evil HD Remaster, the original Resident Evil, GTA, GTA2 (also natively,
+through reG2), and Aion 1.9.
 One button sets everything up, a second one plays.
 
 ReRun downloads a Wine build, the graphics and video components the game needs,
@@ -26,6 +27,7 @@ game with **Play**: no bottles, wrappers or terminal.
 | Resident Evil (1996, `Biohazard.exe`) | Japanese PC release (MediaKite) + [Classic REbirth](https://classicrebirth.com/index.php/downloads/resident-evil-classic-rebirth/) | ✅ Playable, SD or HD textures — ReRun 0.1.1+ | [Guide](https://studiocamera.app/guides/resident-evil-1996-on-mac/) |
 | GTA (1997, `GTAWIN.EXE`) | The Windows version, with its `GTADATA` folder, or Rockstar Classics' free release (ReRun 0.1.14+) | ✅ Playable, full screen at 800×600 in 32-bit color — ReRun 0.1.5+ | [Guide](https://studiocamera.app/guides/gta-on-mac/) |
 | GTA2 (`gta2.exe`) | Version 9.6: Rockstar's 2004 freeware release or a patched retail copy | ✅ Playable — widescreen with the [gta2dx9](https://github.com/gebdag/gta2-rtx-remix) renderer (freeware release) or 4:3, dusk or noon, optional HD textures — ReRun 0.1.4+ | [Guide](https://studiocamera.app/guides/gta2-on-mac/) |
+| GTA2 reG2 (native) | The same GTA2 folder: freeware release or a 9.6 retail copy | ✅ Playable natively through [reG2](https://github.com/reG2-project/reG2), without Wine — ReRun 0.1.16+ | [Below](#gta2-reg2) |
 | Aion 1.9 (`bin32/aion.bin`) | Your own 1.9 Windows client + private server | ✅ Playable with Metal graphics and AionGO by default — ReRun 0.1.8+ | [Guide](https://studiocamera.app/guides/aion-on-mac/) |
 
 More games are planned — each one gets the same care: its movies, full screen
@@ -134,8 +136,16 @@ beside the game's `GTADATA`, which it reads as `..\GTADATA`. Step by step:
 
 Since 0.1.14 ReRun also plays Rockstar Classics' free release as it installs,
 with `WINO\Grand Theft Auto.exe` in place of `GTAWIN\GTAWIN.EXE`. Nothing needs
-renaming or patching. If you unpack its installer with `unshield` instead of
-running it, `Track8.wav` won't extract, so that radio track is missing.
+renaming or patching. You don't need Windows to install it: unpack the
+installer with `unshield` (`brew install unshield`) and the game is in
+`Program_Executable_Files/`. `Track8.wav` won't extract this way, so that radio
+track is missing.
+
+```sh
+unzip -q GTAINSTALLER.exe -d extract
+unshield x extract/GTAINSTALLER/data1.cab
+rm -rf extract
+```
 
 1. Put the game folder (the one with `GTAWIN` or `WINO`, and `GTADATA`) anywhere on your Mac.
 2. **In ReRun**, pick **GTA**. Press **Set Up** if you haven't (Wine only, no
@@ -272,6 +282,27 @@ through Vulkan ray tracing and NVIDIA's DLSS, NRD and RTXDI. MoltenVK has no
 ray-tracing pipelines and none of NVIDIA's libraries run on a Mac, so ReRun uses
 the renderer without Remix and lights dusk itself, with Direct3D's lights.
 
+## GTA2 reG2
+
+[reG2](https://github.com/reG2-project/reG2) is GTA2 rebuilt from its
+decompiled code into a native Mac app, so this tab needs no Wine (ReRun 0.1.16+).
+It plays the original game logic at its original speed, with widescreen at your
+display's resolution, smooth frame rates, day and night, twin stick, autosave
+and online multiplayer, each one optional in reG2's own **OPTIONS** menu.
+
+1. **In ReRun**, pick **GTA2 reG2** and press **Set Up**: it downloads reG2
+   0.9.1 (about 10 MB) from its GitHub release, pinned to its SHA-256.
+2. **Choose Game Folder** — the same GTA2 folder as the GTA2 tab (the one with
+   `gta2.exe`). The freeware release works.
+3. **Play**. The first time, reG2 copies the game's files from that folder
+   into ReRun's data folder (`reg2/game`, about 400 MB), then starts in full
+   screen.
+
+reG2's settings and saves stay in `reg2/game`, apart from GTA2 under Wine, so
+the two tabs keep separate progress. reG2 is a beta made by the reG2 project:
+report its bugs [there](https://github.com/reG2-project/reG2/issues), and
+ReRun's (Set Up, Play) here.
+
 ## Options
 
 - **Graphics** (HD Remaster) — *OpenGL (WineD3D)*, *Vulkan (DXVK)* through MoltenVK
@@ -284,6 +315,8 @@ the renderer without Remix and lights dusk itself, with Direct3D's lights.
   (default `~/Library/Application Support/ReRun`; GTA and GTA2's Wine is in
   its `gta` folder). Choose it before setting up.
 - **Settings → Metal performance HUD** — frame rate and GPU overlay.
+- **Settings → Share anonymous usage and error reports** — on by default since
+  0.1.16; see [Privacy](#privacy).
 - **Door skip** (HD Remaster) — skips the door animations between rooms.
 - **HD textures** (classic) — the `hires` pack through HD Loader, or the
   original look.
@@ -343,6 +376,9 @@ Launch with ReRun's **Play** if authorization fails.
 
 ## Troubleshooting
 
+- **Set Up fails with "The download of Template-1.0.15.tar.xz failed with HTTP 404"** —
+  Sikarugir removed that template. Update to ReRun 0.1.16 or later and press
+  **Set Up** again.
 - **Black screen after the Capcom logo** — the game's movies need GStreamer.
   ReRun installs it; if you pointed ReRun at a data folder from another tool,
   run Set Up again.
@@ -377,7 +413,7 @@ Launch with ReRun's **Play** if authorization fails.
 |-----------|--------|
 | Wine 11 (x86_64, wow64, with winegstreamer), for Resident Evil | [Sikarugir engines](https://github.com/Sikarugir-App/Engines) |
 | Wine 10.0, for GTA and GTA2 | [Sikarugir engines](https://github.com/Sikarugir-App/Engines) (`WS12WineSikarugir10.0_6`) |
-| GStreamer + gst-libav, MoltenVK, DXVK-macOS (d9vk), gnutls | [Sikarugir wrapper template](https://github.com/Sikarugir-App/Wrapper) |
+| GStreamer + gst-libav, MoltenVK, DXVK-macOS (d9vk), gnutls | [Sikarugir wrapper template](https://github.com/Sikarugir-App/Wrapper) 1.0.30 (ReRun 0.1.16+; 1.0.15 before) |
 | Metal D9MT and Wine 11 adapter (Aion) | [AionD9MT](https://github.com/rafabertholdo/AionD9MT), based on [d9mt](https://github.com/neo773/d9mt) and [DXMT](https://github.com/3Shain/dxmt) |
 | Go and Java 21 server images (Aion, optional local hosting) | [AionGo](https://github.com/rafabertholdo/AionGo) |
 | Steam client | Valve's `SteamSetup.exe` |
@@ -385,9 +421,21 @@ Launch with ReRun's **Play** if authorization fails.
 | Ultimate ASI Loader (HD Remaster door skip; the plugin is ReRun's port of it) | [RE0.RE1.DoorSkipPlugin](https://github.com/ThirteenAG/RE0.RE1.DoorSkipPlugin) |
 | cnc-ddraw 7.1.0.0 (GTA) | [cnc-ddraw](https://github.com/FunkyFr3sh/cnc-ddraw) (MIT) |
 | gta2dx9 renderer (GTA2 widescreen): ReRun's build ships in the app, you add the rest | [gta2-rtx-remix](https://github.com/gebdag/gta2-rtx-remix) (MIT) |
+| reG2 0.9.1 (GTA2 reG2, native, downloaded by Set Up) | [reG2](https://github.com/reG2-project/reG2) (its port: AGPL-3.0) |
 | Real-ESRGAN x4plus, ncnn/Vulkan (GTA2 HD textures, downloaded on first use) | [Real-ESRGAN v0.2.5.0](https://github.com/xinntao/Real-ESRGAN) (BSD-3-Clause) |
 
 Every download is pinned to a SHA-256 checksum and resumes after an interruption.
+
+## Privacy
+
+Since 0.1.16 ReRun sends anonymous usage and error reports through Firebase
+Analytics and Crashlytics: which game an action was for (set up, play, open
+Steam, share an Aion server), whether it worked, and the error message when it
+didn't, with your home folder replaced by `~`, plus crash reports. It sends no
+names, folder paths, game files or Steam details. They show which games are
+played and which setups break, so problems like a vanished download get fixed
+before many people hit them. Turn them off in **Settings → Share anonymous usage
+and error reports**.
 
 ## Credits
 
