@@ -391,8 +391,12 @@ Launch with ReRun's **Play** if authorization fails.
 - **ReRun keeps asking for access to a removable volume** — your data or game
   folder is on an external drive; allow it in System Settings → Privacy &
   Security → Files & Folders → ReRun.
-- **"This GTA2 folder's Dmavideo.dll isn't GTA2 9.6's"** — the folder isn't
-  version 9.6, or the gta2dx9 zip replaced `dmavideo.dll`. Put the game's own back.
+- **GTA2 in 4:3 goes black when it changes screen mode** — its `dmavideo.dll`
+  isn't the 9.6 build ReRun patches, so it runs as it came (0.1.16 refused to
+  start it; 0.1.17+ starts it). Turn on Widescreen with gta2dx9, or use the
+  GTA2 reG2 tab.
+- **"This GTA2 folder has no Dmavideo.dll"** — choose the folder with the
+  game's own `gta2.exe` and `dmavideo.dll`.
 - **"The gta2dx9 renderer needs the freeware release's gta2.exe"** — the folder
   has a retail `gta2.exe`. Use the freeware release, or turn Widescreen off.
 - **GTA says "Please run 'Settings' first"** — its keys are missing. Press Play
