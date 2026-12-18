@@ -46,7 +46,9 @@ and frame rate working out of the box.
 
 Aion **This Mac** also needs [Apple’s container tool](https://github.com/apple/container#initial-install), installed separately, and additional disk space for the client, server images, and persistent database. ReRun downloads the selected Go or Java 21 server images on first Play.
 
-Rosetta is a one-time install if you have never opened an Intel app:
+Rosetta is a one-time install if you have never opened an Intel app. Since
+0.1.18, Set Up installs it for you after asking for your password; to do it
+yourself:
 
 ```sh
 softwareupdate --install-rosetta --agree-to-license
@@ -376,6 +378,9 @@ Launch with ReRun's **Play** if authorization fails.
 
 ## Troubleshooting
 
+- **Set Up fails with "Bad CPU type in executable"** — Rosetta isn't
+  installed. Update to ReRun 0.1.18 or later, which installs it during Set Up,
+  or run the `softwareupdate` command under [Requirements](#requirements).
 - **Set Up fails with "The download of Template-1.0.15.tar.xz failed with HTTP 404"** —
   Sikarugir removed that template. Update to ReRun 0.1.16 or later and press
   **Set Up** again.
