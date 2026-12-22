@@ -400,8 +400,11 @@ Launch with ReRun's **Play** if authorization fails.
   isn't the 9.6 build ReRun patches, so it runs as it came (0.1.16 refused to
   start it; 0.1.17+ starts it). Turn on Widescreen with gta2dx9, or use the
   GTA2 reG2 tab.
-- **"This GTA2 folder has no Dmavideo.dll"** — choose the folder with the
-  game's own `gta2.exe` and `dmavideo.dll`.
+- **"This GTA2 folder has no Dmavideo.dll"**, **"This GTA2 folder isn't
+  complete"** or **"reg2 exited with status 1"** — the folder has `gta2.exe` but
+  not the whole game. Choose the folder GTA2 is installed in, with
+  `gta2.exe`, `dmavideo.dll` and `data`. Since 0.1.19, ReRun checks this when
+  you choose the folder and names what's missing.
 - **"The gta2dx9 renderer needs the freeware release's gta2.exe"** — the folder
   has a retail `gta2.exe`. Use the freeware release, or turn Widescreen off.
 - **GTA says "Please run 'Settings' first"** — its keys are missing. Press Play
