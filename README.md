@@ -28,7 +28,7 @@ game with **Play**: no bottles, wrappers or terminal.
 | GTA (1997, `GTAWIN.EXE`) | The Windows version, with its `GTADATA` folder, or Rockstar Classics' free release (ReRun 0.1.14+) | ✅ Playable, full screen at 800×600 in 32-bit color — ReRun 0.1.5+ | [Guide](https://studiocamera.app/guides/gta-on-mac/) |
 | GTA2 (`gta2.exe`) | Version 9.6: Rockstar's 2004 freeware release or a patched retail copy | ✅ Playable — widescreen with the [gta2dx9](https://github.com/gebdag/gta2-rtx-remix) renderer (freeware release) or 4:3, dusk or noon, optional HD textures — ReRun 0.1.4+ | [Guide](https://studiocamera.app/guides/gta2-on-mac/) |
 | GTA2 reG2 (native) | The same GTA2 folder: freeware release or a 9.6 retail copy | ✅ Playable natively through [reG2](https://github.com/reG2-project/reG2), without Wine — ReRun 0.1.16+ | [Below](#gta2-reg2) |
-| Aion 1.9 (`bin32/aion.bin`) | Your own 1.9 Windows client + private server | ✅ Playable with Metal graphics and AionGO by default — ReRun 0.1.8+ | [Guide](https://studiocamera.app/guides/aion-on-mac/) |
+| Aion 1.9 (`bin32/aion.bin`) | Your own 1.9 Windows client + private server | ✅ Playable with Metal graphics, on your own server or a friend's — ReRun 0.1.8+ | [Guide](https://studiocamera.app/guides/aion-on-mac/) |
 
 More games are planned — each one gets the same care: its movies, full screen
 and frame rate working out of the box.
@@ -331,18 +331,17 @@ ReRun's (Set Up, Play) here.
 
 ## Aion 1.9
 
-ReRun 0.1.8 defaults to **Metal D9MT** graphics and the hosted **AionGO**
-server. Bring your own Windows 1.9 client; ReRun does not download the game.
+ReRun plays Aion with **Metal D9MT** graphics on a server you run on this Mac or a
+friend shares. The hosted AionGO server was shut down, and 0.1.20 removes it from the
+list: on earlier versions, pick another **Server**. Bring your own Windows 1.9 client; ReRun does not download the game.
 See the [Aion setup guide](https://studiocamera.app/guides/aion-on-mac/).
 
 1. Pick **Aion**, press **Set Up** if needed, and **Choose Game Folder**: select
    the folder containing `bin32/aion.bin` and the game's data.
-2. **Server → AionGO** connects to `aiongo.studiocamera.app` by default.
-   Sign in with your AionGO account. This option needs no local server images
-   or container tool. Since 0.1.10 ReRun checks the server every 30 seconds
-   and disables **Play** with an **Unavailable** badge while it doesn't answer. **Invite** joins a friend's shared server, and **Address**
-   connects to a compatible private login server.
-3. For local hosting, choose **This Mac** and install
+2. **Server → This Mac** is the default and starts the server here. **Invite** joins a
+   friend's shared server, and **Address** connects to a compatible private login
+   server; neither needs step 3.
+3. For **This Mac**, install
    [Apple's container tool](https://github.com/apple/container#initial-install).
    **Server software → Go** is the default; **Java 21** is a reference option.
    Play downloads the selected versioned images. Login accounts are shared,
