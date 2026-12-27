@@ -395,6 +395,9 @@ Launch with ReRun's **Play** if authorization fails.
 - **ReRun keeps asking for access to a removable volume** — your data or game
   folder is on an external drive; allow it in System Settings → Privacy &
   Security → Files & Folders → ReRun.
+- **"ReRun can't save files in…"** or **"the volume is read only"** — the game
+  folder is on a disc image or another read-only disk. Copy it to your Mac and
+  choose the copy. Since 0.1.21, ReRun checks this when you choose the folder.
 - **GTA2 in 4:3 goes black when it changes screen mode** — its `dmavideo.dll`
   isn't the 9.6 build ReRun patches, so it runs as it came (0.1.16 refused to
   start it; 0.1.17+ starts it). Turn on Widescreen with gta2dx9, or use the
